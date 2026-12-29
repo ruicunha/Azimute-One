@@ -98,9 +98,54 @@ Responsibilities:
 
 Signal K and the Azimute One API should have distinct roles: Signal K handles marine-data integration; the local API exposes Azimute One's application-specific capabilities.
 
+### Cartography layers and provider boundaries
+
+Azimute One treats cartography as a composition of independent layers, not as one monolithic chart source. The production map viewport is owned by Azimute One; providers supply data and capabilities through explicit boundaries.
+
+The conceptual layer stack, from bottom to top, is:
+
+1. **Contextual base seascape.** Land, coastline, general bathymetric context and visual orientation. OpenWaters Seamap/Seascape is a candidate source for this layer only, subject to its terms and each dataset's licence. It is not an authoritative nautical chart.
+2. **Authoritative navigational charts.** Independently managed chart datasets and their appropriate portrayal engines. This layer is kept separate from the contextual base and is the only cartographic source eligible to supply chart-derived information for navigation workflows, after format-specific validation and licensing.
+3. **Azimute One operational overlays.** Own-ship position, routes, waypoints, tracks, AIS targets, instrument-derived information, alarms and other application-owned state. These are driven by Azimute One's navigation and marine-data services, not by the base-map provider.
+4. **Specialist module overlays.** Optional domain-specific visualizations supplied by modules such as Azimute Polaris through a documented overlay contract. A module may provide observations, position lines or explanatory graphics, but it does not create, own or replace the production map viewport.
+
+Provider boundaries should be independent:
+- A **Base Cartography Provider** supplies contextual base-map styles, tiles, coverage, attribution and provider status.
+- A **Navigational Chart Provider** supplies chart datasets, metadata, coverage and access to the appropriate chart portrayal path.
+- **Operational overlay services** publish Azimute One-owned navigation state.
+- A **Module Overlay Provider** contributes module-owned visual content through Azimute One's map composition API.
+
+These are logical contracts, not a commitment to separate processes. Each provider should declare its source/provenance, licence and attribution requirements, coverage, dataset/version or update information, offline capability, availability and limitations. The map composition layer must not silently promote contextual data into authoritative chart data.
+
+#### OpenWaters assessment and restrictions
+
+OpenWaters Seamap and Seascape are technically compatible with MapLibre styles/tiles and are useful candidates for contextual visualization. Their published documentation explicitly states that they are **not for navigational use**:
+- Seamap's seamarks are derived from crowd-sourced OpenStreetMap data and may be missing, outdated or incorrect; the data is not reviewed by a hydrographic authority.
+- Seascape's bathymetry is assembled from sources with different ages, resolutions and datums. Depths are not generally reduced to chart datum or corrected for tide/water level, and gridded bathymetry omits hazards represented on official charts.
+- Open Waters' Terms of Use (effective 18 December 2026) state that none of its hosted services are for navigation and must not be relied on for vessel, person or property safety. They also disclaim accuracy, completeness, currency and service availability.
+
+Accordingly, OpenWaters data must not be used by Azimute One for route calculation, hazard detection, safety-contour decisions, under-keel clearance, position fixing, alarm evaluation or any other safety-relevant navigation decision. If displayed, it must be visibly identified as contextual information and carry the applicable "not for navigation" warning. It must never be styled or described in a way that implies official chart status.
+
+The hosted-service terms additionally state:
+- Non-commercial API use is free within published limits; commercial use requires a paid plan, qualifying contributor access or explicit permission.
+- Software making API requests must identify itself using the required User-Agent policy. Browser pages do not require this.
+- Data credits must be shown wherever service data is displayed.
+- The terms govern hosted access, while the code and each underlying dataset retain their own licences and conditions.
+- Hosted services are provided without an uptime commitment unless a separate written agreement says otherwise.
+
+The current Open Waters Seamap and Seascape pages identify ODbL obligations for their published tile compilations, including attribution; each underlying source may impose additional conditions. Source-specific restrictions must be checked before offline packaging or redistribution. The Seamap repository and published project materials have described tile licensing differently over time; the project must resolve the applicable licence for the exact artefact/version before redistributing derived data. No tile archive or derived database should be bundled or republished until that review is complete.
+
+**Decision for this architecture:** OpenWaters may be evaluated as an optional contextual base-map provider, but it is excluded from the authoritative navigational chart layer and from all safety-related calculations. It is not a dependency of the navigation core or offline chart availability. If the required terms, source licences, attribution or intended display cannot be satisfied, use a replaceable alternative provider.
+
+#### Offline and fallback strategy
+
+The architecture must not depend on OpenWaters hosted endpoints being reachable. The base-map provider contract must support a local/offline dataset where the selected source's licences permit it, while authoritative charts remain independently installed and managed. A hosted tile cache is not automatically a lawful or complete offline chart package.
+
+Fallback candidates include independently licensed general-purpose base maps and locally packaged datasets whose source licences permit the intended use. Authoritative chart coverage must come from separately validated chart providers; the absence of a base seascape must not disable chart rendering or navigation overlays.
+
 ### Chart service and chart viewport
 
-Use a chart adapter boundary so the application can evaluate and potentially replace the underlying chart implementation without rewriting route management, instrument panels, or the overall UI.
+Use a navigational-chart provider/engine boundary so the application can evaluate and potentially replace the underlying chart implementation without rewriting the base seascape, route management, instrument panels, operational overlays, or the overall UI. Base cartography and chart portrayal are separate responsibilities.
 
 **Target platforms:** Linux on ARM64/aarch64 and x86-64/AMD64. Validate both during feasibility work; do not let a Raspberry Pi-specific dependency leak into the shared application layer.
 
