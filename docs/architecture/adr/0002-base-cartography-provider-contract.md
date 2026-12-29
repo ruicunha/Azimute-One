@@ -108,8 +108,7 @@ The detailed reference contract and test scenarios are documented in [Base Carto
 4. **Let each provider own the complete composition.** Rejected: prevents Azimute One from combining independent resources across providers and gives providers control over application-level presentation.
 5. **Allow providers to recommend styling for independent resources.** Rejected: creates provider-specific presentation behaviour and weakens consistent, deterministic composition. Azimute One must own all styling for independent vector/raster resources.
 6. **Use provider-specific raw semantics directly throughout the application.** Rejected: couples presentation and downstream consumers to provider schemas, prevents consistent multi-provider composition and makes provider replacement expensive. Provider-specific mapping definitions translate raw metadata into a versioned Azimute One taxonomy.
-7. **Merge arbitrary complete style documents automatically.**
-6. **Merge arbitrary complete style documents automatically.** Rejected: style documents can contain conflicting source/layer IDs, ordering and assumptions; implicit merging is not deterministic or safe.
+7. **Merge arbitrary complete style documents automatically.** Rejected: style documents can contain conflicting source/layer IDs, ordering and assumptions; implicit merging is not deterministic or safe.
 8. **Treat base map and chart providers as one interface.** Rejected: their intended use, portrayal, licensing and safety responsibilities differ.
 
 ## Follow-up
