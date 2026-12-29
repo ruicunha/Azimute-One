@@ -42,10 +42,10 @@ This roadmap is deliberately milestone-based rather than date-based. The chart e
 ### Cartography layering and source governance
 
 - Treat contextual base cartography, authoritative navigational charts, Azimute One operational overlays and specialist module overlays as separate providers/layers.
-- Evaluate OpenWaters Seamap/Seascape only as optional contextual visualization. Its published terms and product pages state that its services/data are not for navigation; do not use them for route planning, hazards, safety contours, depth-clearance decisions, position fixing or alarms.
-- Verify hosted-service terms, commercial-use status, User-Agent requirements, attribution, each underlying dataset licence, and offline/redistribution rights before integration or packaging.
+- Use OpenWaters Seamap as the intended default contextual cartography baseline. Seamap is the composed MapLibre presentation; Seascape is the underlying bathymetry product and can also be used independently when composing a custom style. Keep provider and component-layer overrides available per deployment. OpenWaters' published terms and product pages state that its services/data are not for navigation; do not use them for route planning, hazards, safety contours, depth-clearance decisions, position fixing or alarms.
+- Treat written confirmation that display-only use inside a marine navigation product is permitted as a gate before enabling the OpenWaters integration. Verify hosted-service terms, commercial-use status, User-Agent requirements, attribution, each underlying dataset licence, and offline/redistribution rights before integration or packaging.
 - Keep authoritative chart providers independent of the base-map source and preserve OpenCPN chart compatibility as a separate feasibility requirement.
-- Ensure offline operation and fallback base maps do not depend on OpenWaters hosted availability.
+- Ensure offline operation and fallback base maps do not depend on OpenWaters hosted availability; each deployment must be able to override the default provider and individual base-map layers where supported.
 
 **Decision record:** [ADR-0001 — Layered cartography and OpenWaters boundary](architecture/adr/0001-layered-cartography-and-openwaters-boundary.md).
 
