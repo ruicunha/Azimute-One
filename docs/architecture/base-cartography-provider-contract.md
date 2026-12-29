@@ -16,7 +16,7 @@ OpenWaters Seamap is the intended default contextual presentation from ADR-0001,
 
 1. **Composition is Azimute One-owned.** Providers expose resources and capabilities; they do not decide how resources from different providers are combined.
 2. **A complete MapLibre style is an atomic composition resource.** Azimute One may include or exclude it and place it in the overall base-cartography composition, but does not take ownership of its internal layer ordering or styling.
-3. **Independent vector/raster resources are composable.** Azimute One controls their layer definitions, ordering, visibility and styling through its composition configuration.
+3. **Styling of independent resources is entirely Azimute One-owned.** Providers expose data resources and descriptive metadata only; they do not supply recommended styles, MapLibre layer definitions, paint/layout properties, colours, visibility defaults or ordering. Azimute One defines all presentation for independent vector/raster resources.
 4. **Base cartography is contextual only.** It must never be promoted to authoritative chart data or used for safety-related navigation decisions.
 
 ## 2. Logical components and responsibilities
@@ -289,14 +289,14 @@ baseCartography:
 
 This is illustrative, not a frozen serialization schema. The OpenWaters entry remains disabled until the written-permission gate in ADR-0001 is cleared.
 
-For independently composable resources, Azimute One owns layer ordering, visibility, opacity and styling. Provider-specific source details remain inside the resource descriptor/provider. A complete style document is included or excluded as one atomic style resource; its internal style remains provider-owned and opaque.
+For independently composable resources, Azimute One owns all presentation: MapLibre source/layer construction, layer ordering, visibility, opacity, colours, paint/layout properties and styling. Providers expose only data access details and descriptive metadata (such as name, provenance, coverage, zoom limits and attribution). They must not return recommended styles, layer definitions, paint/layout properties or presentation defaults. Provider-specific source details remain inside the resource descriptor/provider. A complete style document is the sole exception: it is included or excluded as one atomic style resource, and its internal style remains provider-owned and opaque.
 
 ### 5.2 Composition constraints
 
 - A composition may combine resources from multiple providers.
 - A style-document resource is atomic. It cannot be interleaved with independently composed layers inside that style document.
 - A composition cannot contain more than one active atomic style document in the same base-style slot. If multiple complete styles are desired, the deployment must choose one or define a separately reviewed style-composition mechanism; implicit style merging is prohibited.
-- Independent vector/raster resources may be layered above or below the selected atomic style only through explicit Azimute One composition configuration and adapter-supported insertion points.
+- Independent vector/raster resources may be layered above or below the selected atomic style only through explicit Azimute One composition configuration and adapter-supported insertion points. Their complete MapLibre presentation is authored and maintained by Azimute One; providers cannot contribute style fragments or suggested layer definitions.
 - Composition order is explicit and deterministic. No ordering is inferred from provider response order.
 - Unsupported resource combinations fail validation before changing the active composition.
 - Operational and specialist overlays are not part of this composition and must survive base-map composition changes.
@@ -423,7 +423,8 @@ Tests use fake providers and a fake MapLibre adapter; no network calls or live t
 | Unknown licence/offline rights | State remains unknown; no offline packaging is enabled |
 | Atomic style resource | Style is included as one opaque resource; internal layers are not rewritten |
 | Multiple atomic styles in one slot | Composition validation rejects the ambiguous composition |
-| Mixed independent resources | Explicit configured ordering is passed to the adapter |
+| Mixed independent resources | Explicit Azimute One-authored styling and ordering are passed to the adapter; provider styling hints are neither accepted nor required |
+| Provider returns styling hints for an independent resource | Hints are not part of the contract and are ignored/rejected at validation boundary |
 | Unsupported resource combination | Preparation fails before active composition changes |
 | Provider unavailable | Status is unavailable; viewport, charts and independent overlays remain alive |
 | Partial coverage | Missing coverage is reported separately from service failure |
