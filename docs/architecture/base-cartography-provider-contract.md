@@ -17,7 +17,8 @@ OpenWaters Seamap is the intended default contextual presentation from ADR-0001,
 1. **Composition is Azimute One-owned.** Providers expose resources and capabilities; they do not decide how resources from different providers are combined.
 2. **A complete MapLibre style is an atomic composition resource.** Azimute One may include or exclude it and place it in the overall base-cartography composition, but does not take ownership of its internal layer ordering or styling.
 3. **Styling of independent resources is entirely Azimute One-owned.** Providers expose data resources and descriptive metadata only; they do not supply recommended styles, MapLibre layer definitions, paint/layout properties, colours, visibility defaults or ordering. Azimute One defines all presentation for independent vector/raster resources.
-4. **Base cartography is contextual only.** It must never be promoted to authoritative chart data or used for safety-related navigation decisions.
+4. **Providers expose semantic data metadata, not presentation.** For independent resources, providers describe source-layer structure, geometry, attributes, value domains and units where known. Azimute One interprets these descriptors and maps them to its own cartographic semantics and styling. Provider-specific schema knowledge must not be embedded in the generic composition manager.
+5. **Base cartography is contextual only.** It must never be promoted to authoritative chart data or used for safety-related navigation decisions.
 
 ## 2. Logical components and responsibilities
 
@@ -100,6 +101,54 @@ Capabilities describe what the configured provider instance can actually supply,
 ### 3.2 Resource model
 
 ```ts
+export type GeometryType =
+  | "point"
+  | "multipoint"
+  | "line"
+  | "multiline"
+  | "polygon"
+  | "multipolygon"
+  | "raster"
+  | "unknown";
+
+export type AttributeValueType =
+  | "string"
+  | "number"
+  | "integer"
+  | "boolean"
+  | "date"
+  | "json"
+  | "unknown";
+
+export interface AttributeDescriptor {
+  readonly name: string;
+  readonly type: AttributeValueType;
+  readonly description?: string;
+  readonly unit?: string;
+  readonly nullable?: boolean;
+  /** Known observed/declared values; not a styling instruction. */
+  readonly values?: readonly (string | number | boolean)[];
+}
+
+export interface VectorLayerDescriptor {
+  /** Exact source-layer name used by the vector tile data. */
+  readonly sourceLayer: string;
+  readonly description?: string;
+  readonly geometryTypes: readonly GeometryType[];
+  readonly attributes: readonly AttributeDescriptor[];
+  /** Optional provider-declared semantic tags, e.g. "waterway" or "seamark". */
+  readonly semanticTags?: readonly string[];
+}
+
+export interface RasterBandDescriptor {
+  readonly band: number;
+  readonly name?: string;
+  readonly dataType?: AttributeValueType;
+  readonly unit?: string;
+  readonly noDataValue?: number;
+  readonly description?: string;
+}
+
 export interface ResourceMetadata {
   readonly id: BaseMapResourceId;
   readonly name: string;
@@ -120,6 +169,8 @@ export interface VectorTileResource extends ResourceMetadata {
   readonly kind: "vector-tiles";
   readonly tileJsonUri?: string;
   readonly tileUris?: readonly string[];
+  /** Data schema only; no MapLibre layer or paint/layout definitions. */
+  readonly layers: readonly VectorLayerDescriptor[];
 }
 
 export interface RasterTileResource extends ResourceMetadata {
@@ -127,6 +178,7 @@ export interface RasterTileResource extends ResourceMetadata {
   readonly tileJsonUri?: string;
   readonly tileUris?: readonly string[];
   readonly tileSize?: 256 | 512;
+  readonly bands?: readonly RasterBandDescriptor[];
 }
 
 export type BaseMapResource =
@@ -143,6 +195,10 @@ Resource rules:
 - Resource attribution is mandatory, including an explicitly empty list only where the provider confirms no attribution obligation. Provider-level attribution is also retained; the effective attribution is the deduplicated union of provider and selected-resource obligations.
 - Resource coverage is optional. Omission means unknown/not reported, not global coverage.
 - Zoom bounds and tile-size values must be validated before the adapter uses them.
+- Vector-layer descriptors identify exact source-layer names, geometry types and available attributes. Attribute value domains and units are descriptive data, not style recommendations.
+- Semantic tags are optional, provider-declared descriptors; they must not be treated as a universal taxonomy or as instructions for colours, symbols, visibility or ordering. Azimute One may map known tags into its own internal semantic model and must handle unknown tags safely.
+- Raster band descriptors describe data type, units and no-data values where known. They do not prescribe colour ramps, thresholds or opacity.
+- Missing schema metadata remains explicitly unknown; consumers must not infer field names, geometry or units from provider identity.
 - Resource URIs and embedded style references are provider data, not trusted application configuration. The adapter must apply the deployment's network and redirect security policy.
 
 ### 3.3 Availability and normalized errors
@@ -289,7 +345,7 @@ baseCartography:
 
 This is illustrative, not a frozen serialization schema. The OpenWaters entry remains disabled until the written-permission gate in ADR-0001 is cleared.
 
-For independently composable resources, Azimute One owns all presentation: MapLibre source/layer construction, layer ordering, visibility, opacity, colours, paint/layout properties and styling. Providers expose only data access details and descriptive metadata (such as name, provenance, coverage, zoom limits and attribution). They must not return recommended styles, layer definitions, paint/layout properties or presentation defaults. Provider-specific source details remain inside the resource descriptor/provider. A complete style document is the sole exception: it is included or excluded as one atomic style resource, and its internal style remains provider-owned and opaque.
+For independently composable resources, providers expose semantic schema metadata (for example vector source-layer names, geometry types, attribute names/types/value domains/units, and raster band metadata where available). This metadata describes the data only and does not prescribe presentation. Azimute One owns all presentation: MapLibre source/layer construction, layer ordering, visibility, opacity, colours, paint/layout properties and styling. Providers expose only data access details and descriptive/semantic metadata (such as source-layer names, geometry types, attributes, units, provenance, coverage, zoom limits and attribution). They must not return recommended styles, layer definitions, paint/layout properties or presentation defaults. Provider-specific source details remain inside the resource descriptor/provider. A complete style document is the sole exception: it is included or excluded as one atomic style resource, and its internal style remains provider-owned and opaque.
 
 ### 5.2 Composition constraints
 
@@ -425,6 +481,9 @@ Tests use fake providers and a fake MapLibre adapter; no network calls or live t
 | Multiple atomic styles in one slot | Composition validation rejects the ambiguous composition |
 | Mixed independent resources | Explicit Azimute One-authored styling and ordering are passed to the adapter; provider styling hints are neither accepted nor required |
 | Provider returns styling hints for an independent resource | Hints are not part of the contract and are ignored/rejected at validation boundary |
+| Vector semantic metadata | Source-layer names, geometry types and attributes are exposed without MapLibre style definitions |
+| Unknown semantic tag or missing attribute metadata | Consumer handles it as unknown; no provider-specific assumption or inferred style is applied |
+| Raster band metadata | Units/no-data information is exposed where known without prescribing a colour ramp or threshold |
 | Unsupported resource combination | Preparation fails before active composition changes |
 | Provider unavailable | Status is unavailable; viewport, charts and independent overlays remain alive |
 | Partial coverage | Missing coverage is reported separately from service failure |
