@@ -27,7 +27,7 @@ The contract is consumed by an Azimute One-owned provider registry/factory, comp
 
 **Azimute One owns base-cartography composition.** Providers expose resources and capabilities; they do not decide how resources from different providers are combined. Deployment configuration selects providers/resources, while Azimute One defines the ordering, visibility and styling of independently composable resources. Providers expose data access details and descriptive metadata only; they do not provide recommended styling, layer definitions, paint/layout properties, colours, visibility defaults or ordering.
 
-A complete MapLibre style document is treated as an **atomic composition resource**. Azimute One may include or exclude it and place it in the overall base-cartography composition, but its internal sources, layers, ordering and styling remain opaque and provider-owned. Independent vector/raster resources are composed and styled entirely by Azimute One. Providers cannot contribute style fragments or styling hints for those resources. The only exception is a complete style document, which remains an opaque, atomic provider-owned resource.
+A complete MapLibre style document is treated as an **atomic composition resource**. Azimute One may include or exclude it and place it in the overall base-cartography composition, but its internal sources, layers, ordering and styling remain opaque and provider-owned. Independent vector/raster resources are composed and styled entirely by Azimute One. Providers cannot contribute style fragments or styling hints for those resources. Providers do expose semantic schema metadata (such as vector source-layer names, geometry types, attributes, value domains and units, plus raster band metadata where available); Azimute One interprets it and maps it to its own internal cartographic semantics. Unknown tags or missing metadata remain unknown and must not trigger provider-specific assumptions. The only styling exception is a complete style document, which remains an opaque, atomic provider-owned resource.
 
 A composition may combine resources from multiple providers. Implicit merging of multiple complete style documents is not supported. At most one atomic style document may occupy a given base-style slot; any more complex style-merging mechanism requires a separate architectural decision. Independent resources may be added around the atomic style only through explicit configuration and adapter-supported insertion points.
 
@@ -93,7 +93,7 @@ The detailed reference contract and test scenarios are documented in [Base Carto
 - Contract tests are deterministic and do not require live services.
 
 ### Trade-offs
-- The composition manager and adapter must handle multiple resource types and provider capabilities, while maintaining Azimute One-owned styling for all independent resources.
+- The composition manager and adapter must handle multiple resource types and provider capabilities, while maintaining Azimute One-owned styling for all independent resources. Providers must maintain accurate semantic schema descriptors, and Azimute One must handle incomplete or unfamiliar metadata safely.
 - Atomic style documents limit how deeply Azimute One can rearrange their internal layers.
 - Provider switching needs staged preparation, transactional activation and rollback semantics.
 - The UI must communicate missing contextual coverage without confusing it with chart coverage.
