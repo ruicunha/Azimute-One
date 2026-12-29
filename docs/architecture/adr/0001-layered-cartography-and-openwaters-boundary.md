@@ -85,3 +85,11 @@ The base-map provider contract must not expose contextual features as authoritat
 - Define offline packaging and source rights in US #84.
 - Define the independent navigational-chart provider boundary in US #85.
 - Keep chart-engine and format feasibility work under the existing Phase 0 gate.
+
+
+## References
+
+- [Open Waters Terms of Use](https://openwaters.io/terms/) — effective 2026-12-18; hosted-service, commercial-use, User-Agent, attribution and navigation restrictions.
+- [Open Waters Seamap](https://openwaters.io/charts/seamap/) — intended-use warning, source composition, MapLibre integration and published tile licence.
+- [Open Waters Seascape](https://openwaters.io/charts/seascape/) — bathymetry limitations, source inventory and published tile licence.
+- [Open Waters Seamap repository](https://github.com/openwatersio/seamap) — project-level documentation; reconcile its tile licence statements with the official service page before redistribution.
