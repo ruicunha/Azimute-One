@@ -18,7 +18,8 @@ OpenWaters Seamap is the intended default contextual presentation from ADR-0001,
 2. **A complete MapLibre style is an atomic composition resource.** Azimute One may include or exclude it and place it in the overall base-cartography composition, but does not take ownership of its internal layer ordering or styling.
 3. **Styling of independent resources is entirely Azimute One-owned.** Providers expose data resources and descriptive metadata only; they do not supply recommended styles, MapLibre layer definitions, paint/layout properties, colours, visibility defaults or ordering. Azimute One defines all presentation for independent vector/raster resources.
 4. **Providers expose semantic data metadata, not presentation.** For independent resources, providers describe source-layer structure, geometry, attributes, value domains and units where known. Azimute One interprets these descriptors and maps them to its own cartographic semantics and styling. Provider-specific schema knowledge must not be embedded in the generic composition manager.
-5. **Base cartography is contextual only.** It must never be promoted to authoritative chart data or used for safety-related navigation decisions.
+5. **Azimute One maintains a canonical semantic taxonomy.** Provider-specific schemas and tags are mapped through provider-specific semantic mappings into versioned Azimute One categories. The generic composition manager consumes canonical categories and never embeds provider-specific field assumptions. Unmapped data remains available as raw metadata and is not silently discarded or guessed.
+6. **Base cartography is contextual only.** It must never be promoted to authoritative chart data or used for safety-related navigation decisions.
 
 ## 2. Logical components and responsibilities
 
@@ -200,6 +201,84 @@ Resource rules:
 - Raster band descriptors describe data type, units and no-data values where known. They do not prescribe colour ramps, thresholds or opacity.
 - Missing schema metadata remains explicitly unknown; consumers must not infer field names, geometry or units from provider identity.
 - Resource URIs and embedded style references are provider data, not trusted application configuration. The adapter must apply the deployment's network and redirect security policy.
+
+### 3.3 Canonical semantic taxonomy and mapping
+
+Azimute One owns a versioned, provider-independent taxonomy for the semantic interpretation of independently composable contextual resources. The taxonomy is not a hydrographic chart standard and does not confer navigational authority.
+
+Initial canonical categories:
+
+| Canonical category | Meaning in contextual cartography |
+|---|---|
+| `land-area` | Land masses and land-cover polygons |
+| `coastline` | Shoreline geometry used for contextual depiction |
+| `water-area` | Sea, lake, river and other water-surface areas |
+| `waterway` | Rivers, channels and other watercourse features shown as context |
+| `bathymetry-context` | General depth/bathymetric information explicitly marked non-authoritative |
+| `seabed-context` | Seabed type or substrate information shown for context |
+| `seamark-context` | Crowdsourced or otherwise non-authoritative seamark depiction |
+| `aid-to-navigation-context` | Contextual depiction of navigation aids, not an operational aid database |
+| `transport-route-context` | Non-authoritative transport routes and separation/traffic features |
+| `structure` | Buildings, bridges, offshore structures and other constructed features |
+| `place-label` | Geographic names and labels |
+| `terrain` | Elevation, relief and landform context |
+| `imagery` | Aerial, satellite or other image coverage |
+| `unknown` | Data that cannot be mapped confidently |
+
+The initial list is deliberately extensible. New categories and taxonomy revisions require an explicit versioned change; providers cannot add canonical categories dynamically. Categories ending in `-context` are explicitly non-authoritative. In particular, `bathymetry-context`, `seamark-context` and `aid-to-navigation-context` must never be consumed by route calculation, hazard detection, safety contours, under-keel clearance, position fixing or alarms.
+
+Reference model:
+
+```ts
+export type CanonicalSemanticCategory =
+  | "land-area"
+  | "coastline"
+  | "water-area"
+  | "waterway"
+  | "bathymetry-context"
+  | "seabed-context"
+  | "seamark-context"
+  | "aid-to-navigation-context"
+  | "transport-route-context"
+  | "structure"
+  | "place-label"
+  | "terrain"
+  | "imagery"
+  | "unknown";
+
+export interface SemanticTaxonomyReference {
+  readonly id: "azimute-one-cartography";
+  readonly version: string;
+}
+
+export interface SemanticMappingRule {
+  readonly providerId: BaseMapProviderId;
+  readonly resourceId: BaseMapResourceId;
+  readonly sourceLayer: string;
+  /** Raw provider tags/attributes used to recognize the feature class. */
+  readonly match: Readonly<Record<string, string | number | boolean>>;
+  readonly category: CanonicalSemanticCategory;
+  readonly confidence: "exact" | "high" | "approximate";
+}
+
+export interface NormalizedSemanticDescriptor {
+  readonly taxonomy: SemanticTaxonomyReference;
+  readonly category: CanonicalSemanticCategory;
+  readonly confidence: "exact" | "high" | "approximate" | "unmapped";
+  readonly sourceLayer: string;
+  readonly rawSemanticTags: readonly string[];
+}
+```
+
+Mapping rules:
+
+- Provider-specific mappings live in dedicated provider semantic mapping definitions/adapters, not in the generic composition manager, MapLibre adapter or UI components.
+- Mappings use the provider/resource/source-layer identity and declared raw attributes/tags. They must not infer semantics solely from provider identity or a layer name when evidence is ambiguous.
+- A mapping records its confidence. Approximate mappings must not be silently treated as exact.
+- Unmapped or ambiguous features retain their raw source-layer and attribute metadata and normalize to `unknown`; the system must not invent a canonical classification.
+- The same canonical category has the same Azimute One meaning across providers. Provider-specific distinctions that cannot be represented safely remain in raw metadata or require a reviewed taxonomy extension.
+- Canonical categories may inform contextual styling, labels and filtering only. They are not a substitute for authoritative chart object classification and must not feed safety/navigation logic.
+- Taxonomy and mapping versions are recorded with normalized composition metadata so a rendering change can be traced and reproduced.
 
 ### 3.3 Availability and normalized errors
 
@@ -484,6 +563,9 @@ Tests use fake providers and a fake MapLibre adapter; no network calls or live t
 | Vector semantic metadata | Source-layer names, geometry types and attributes are exposed without MapLibre style definitions |
 | Unknown semantic tag or missing attribute metadata | Consumer handles it as unknown; no provider-specific assumption or inferred style is applied |
 | Raster band metadata | Units/no-data information is exposed where known without prescribing a colour ramp or threshold |
+| Provider-specific semantic mapping | Raw schema is mapped to a canonical category with explicit confidence |
+| Ambiguous/unmapped provider feature | Preserved as unknown with raw metadata; no guessed category or safety use |
+| Taxonomy version change | Mapping and normalized output record the taxonomy version for reproducibility |
 | Unsupported resource combination | Preparation fails before active composition changes |
 | Provider unavailable | Status is unavailable; viewport, charts and independent overlays remain alive |
 | Partial coverage | Missing coverage is reported separately from service failure |
