@@ -25,9 +25,9 @@ The contract is consumed by an Azimute One-owned provider registry/factory, comp
 
 ### Composition ownership
 
-**Azimute One owns base-cartography composition.** Providers expose resources and capabilities; they do not decide how resources from different providers are combined. Deployment configuration selects providers/resources and defines the ordering, visibility and styling of independently composable resources.
+**Azimute One owns base-cartography composition.** Providers expose resources and capabilities; they do not decide how resources from different providers are combined. Deployment configuration selects providers/resources, while Azimute One defines the ordering, visibility and styling of independently composable resources. Providers expose data access details and descriptive metadata only; they do not provide recommended styling, layer definitions, paint/layout properties, colours, visibility defaults or ordering.
 
-A complete MapLibre style document is treated as an **atomic composition resource**. Azimute One may include or exclude it and place it in the overall base-cartography composition, but its internal sources, layers, ordering and styling remain opaque and provider-owned. Independent vector/raster resources are composed by Azimute One.
+A complete MapLibre style document is treated as an **atomic composition resource**. Azimute One may include or exclude it and place it in the overall base-cartography composition, but its internal sources, layers, ordering and styling remain opaque and provider-owned. Independent vector/raster resources are composed and styled entirely by Azimute One. Providers cannot contribute style fragments or styling hints for those resources. The only exception is a complete style document, which remains an opaque, atomic provider-owned resource.
 
 A composition may combine resources from multiple providers. Implicit merging of multiple complete style documents is not supported. At most one atomic style document may occupy a given base-style slot; any more complex style-merging mechanism requires a separate architectural decision. Independent resources may be added around the atomic style only through explicit configuration and adapter-supported insertion points.
 
@@ -93,7 +93,7 @@ The detailed reference contract and test scenarios are documented in [Base Carto
 - Contract tests are deterministic and do not require live services.
 
 ### Trade-offs
-- The composition manager and adapter must handle multiple resource types and provider capabilities.
+- The composition manager and adapter must handle multiple resource types and provider capabilities, while maintaining Azimute One-owned styling for all independent resources.
 - Atomic style documents limit how deeply Azimute One can rearrange their internal layers.
 - Provider switching needs staged preparation, transactional activation and rollback semantics.
 - The UI must communicate missing contextual coverage without confusing it with chart coverage.
@@ -105,6 +105,7 @@ The detailed reference contract and test scenarios are documented in [Base Carto
 2. **Require every provider to return one MapLibre style URL.** Rejected: excludes providers that expose independent raster/vector resources and makes custom compositions unnecessarily rigid.
 3. **Let providers instantiate or control the map viewport.** Rejected: duplicates viewport state and risks overlays being coupled to one provider.
 4. **Let each provider own the complete composition.** Rejected: prevents Azimute One from combining independent resources across providers and gives providers control over application-level presentation.
+5. **Allow providers to recommend styling for independent resources.** Rejected: creates provider-specific presentation behaviour and weakens consistent, deterministic composition. Azimute One must own all styling for independent vector/raster resources.
 5. **Merge arbitrary complete style documents automatically.** Rejected: style documents can contain conflicting source/layer IDs, ordering and assumptions; implicit merging is not deterministic or safe.
 6. **Treat base map and chart providers as one interface.** Rejected: their intended use, portrayal, licensing and safety responsibilities differ.
 
