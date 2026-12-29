@@ -1,6 +1,6 @@
 # ADR-0001: Layered cartography and OpenWaters boundary
 
-- **Status:** Accepted for architecture; OpenWaters use remains conditional
+- **Status:** Proposed; pending project review and OpenWaters clarification
 - **Date:** 2026-12-29
 - **Related:** EPIC #80, US #81
 - **Decision owners:** Azimute One project
@@ -11,9 +11,9 @@ Azimute One needs a coherent chart-centred display, but its cartographic inputs 
 
 OpenWaters Seamap and Seascape are attractive MapLibre-compatible sources. Their official product pages and hosted-service terms explicitly disclaim navigational use. Their data is assembled from sources with differing quality and licensing; Seamap seamarks are crowd-sourced, while Seascape bathymetry is not generally reduced to chart datum or tide-corrected and omits hazards that official charts may contain.
 
-## Decision
+## Proposed decision
 
-Azimute One will use a layered, provider-independent cartography architecture:
+Azimute One should use a layered, provider-independent cartography architecture:
 
 1. **Contextual base seascape** — land, coastline and general marine context.
 2. **Authoritative navigational charts** — independent chart datasets and format-appropriate portrayal.
@@ -22,7 +22,7 @@ Azimute One will use a layered, provider-independent cartography architecture:
 
 Azimute One owns the production map viewport and layer composition. Providers and specialist modules supply data through contracts; they do not instantiate competing production maps.
 
-OpenWaters Seamap/Seascape may be evaluated only as an optional contextual base-map provider. They are explicitly excluded from the authoritative chart layer and from all navigation or safety-related calculations. They must not be used for route calculation, hazard detection, safety contours, under-keel clearance, position fixing or alarm evaluation. Any display must clearly identify the data as contextual and not for navigation.
+OpenWaters Seamap/Seascape may be evaluated technically only as a potential optional contextual base-map provider. Do not integrate or enable them in the Azimute One product until Open Waters provides written clarification that this specific display-only, non-authoritative use inside a marine navigation product is permitted. If that clarification is not obtained, reject OpenWaters as an Azimute One provider and select an alternative. In all cases, they are explicitly excluded from the authoritative chart layer and from all navigation or safety-related calculations. They must not be used for route calculation, hazard detection, safety contours, under-keel clearance, position fixing or alarm evaluation. Any display must clearly identify the data as contextual and not for navigation.
 
 The navigation core, authoritative chart provider and operational overlays must continue to function if OpenWaters is unavailable or removed. The provider boundary must permit replacement by another appropriately licensed base-map source.
 
