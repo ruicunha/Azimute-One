@@ -106,8 +106,8 @@ The detailed reference contract and test scenarios are documented in [Base Carto
 3. **Let providers instantiate or control the map viewport.** Rejected: duplicates viewport state and risks overlays being coupled to one provider.
 4. **Let each provider own the complete composition.** Rejected: prevents Azimute One from combining independent resources across providers and gives providers control over application-level presentation.
 5. **Allow providers to recommend styling for independent resources.** Rejected: creates provider-specific presentation behaviour and weakens consistent, deterministic composition. Azimute One must own all styling for independent vector/raster resources.
-5. **Merge arbitrary complete style documents automatically.** Rejected: style documents can contain conflicting source/layer IDs, ordering and assumptions; implicit merging is not deterministic or safe.
-6. **Treat base map and chart providers as one interface.** Rejected: their intended use, portrayal, licensing and safety responsibilities differ.
+6. **Merge arbitrary complete style documents automatically.** Rejected: style documents can contain conflicting source/layer IDs, ordering and assumptions; implicit merging is not deterministic or safe.
+7. **Treat base map and chart providers as one interface.** Rejected: their intended use, portrayal, licensing and safety responsibilities differ.
 
 ## Follow-up
 
