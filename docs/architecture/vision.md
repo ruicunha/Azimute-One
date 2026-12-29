@@ -117,6 +117,23 @@ Provider boundaries should be independent:
 
 These are logical contracts, not a commitment to separate processes. Each provider should declare its source/provenance, licence and attribution requirements, coverage, dataset/version or update information, offline capability, availability and limitations. The map composition layer must not silently promote contextual data into authoritative chart data.
 
+#### Cartography composition view
+
+```mermaid
+flowchart TB
+    Base[Base cartography provider<br/>Contextual seascape] --> Map[Azimute One map composition]
+    Charts[Navigational chart providers<br/>Validated chart datasets + portrayal] --> Map
+    Ops[Azimute One operational overlays<br/>Position · routes · AIS · tracks · alarms] --> Map
+    Modules[Specialist module overlays<br/>e.g. Polaris position lines] --> Map
+    Map --> View[Shared production map viewport]
+    Base -.->|Never authoritative| Guard[Purpose and provenance boundary]
+    Charts --> Guard
+    Ops --> Guard
+    Modules --> Guard
+```
+
+The diagram represents logical data boundaries, not separate runtime processes. The purpose/provenance boundary must be enforced in provider contracts and presentation; visual co-location must not imply equal authority.
+
 #### OpenWaters assessment and restrictions
 
 OpenWaters Seamap and Seascape are technically compatible with MapLibre styles/tiles and are useful candidates for contextual visualization. Their published documentation explicitly states that they are **not for navigational use**:
