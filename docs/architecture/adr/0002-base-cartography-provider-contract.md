@@ -20,6 +20,7 @@ Adopt a provider-independent **Base Cartography Provider** contract with these r
 3. Declare capabilities for style documents, vector/raster tiles, offline data, coverage and data-version metadata.
 4. Expose one or more typed map resources.
 5. Report provider availability and resource/coverage information.
+6. Expose semantic data metadata for independent resources where available, without presentation instructions.
 
 The contract is consumed by an Azimute One-owned provider registry/factory, composition manager and dedicated MapLibre adapter. Only the adapter translates normalized resources into MapLibre operations. Providers do not own the viewport, manipulate UI components, supply operational/module overlays or influence positioning/navigation calculations.
 
@@ -27,7 +28,7 @@ The contract is consumed by an Azimute One-owned provider registry/factory, comp
 
 **Azimute One owns base-cartography composition.** Providers expose resources and capabilities; they do not decide how resources from different providers are combined. Deployment configuration selects providers/resources, while Azimute One defines the ordering, visibility and styling of independently composable resources. Providers expose data access details and descriptive metadata only; they do not provide recommended styling, layer definitions, paint/layout properties, colours, visibility defaults or ordering.
 
-A complete MapLibre style document is treated as an **atomic composition resource**. Azimute One may include or exclude it and place it in the overall base-cartography composition, but its internal sources, layers, ordering and styling remain opaque and provider-owned. Independent vector/raster resources are composed and styled entirely by Azimute One. Providers cannot contribute style fragments or styling hints for those resources. Providers do expose semantic schema metadata (such as vector source-layer names, geometry types, attributes, value domains and units, plus raster band metadata where available); Azimute One interprets it and maps it to its own internal cartographic semantics. Unknown tags or missing metadata remain unknown and must not trigger provider-specific assumptions. The only styling exception is a complete style document, which remains an opaque, atomic provider-owned resource.
+A complete MapLibre style document is treated as an **atomic composition resource**. Azimute One may include or exclude it and place it in the overall base-cartography composition, but its internal sources, layers, ordering and styling remain opaque and provider-owned. Independent vector/raster resources are composed and styled entirely by Azimute One. Providers cannot contribute style fragments or styling hints for those resources. Providers do expose semantic schema metadata (such as vector source-layer names, geometry types, attributes, value domains and units, plus raster band metadata where available); Azimute One interprets it and maps it to its own internal cartographic semantics. Unknown tags or missing metadata remain unknown and must not trigger provider-specific assumptions. Azimute One maintains a versioned canonical semantic taxonomy (initially covering land areas, coastlines, water areas, waterways, contextual bathymetry/seabed, contextual seamarks/navigation aids, contextual transport routes, structures, labels, terrain and imagery). Provider-specific mapping definitions translate raw provider schemas into these categories with explicit confidence. Unmapped or ambiguous features remain unknown with their raw metadata preserved. The only styling exception is a complete style document, which remains an opaque, atomic provider-owned resource.
 
 A composition may combine resources from multiple providers. Implicit merging of multiple complete style documents is not supported. At most one atomic style document may occupy a given base-style slot; any more complex style-merging mechanism requires a separate architectural decision. Independent resources may be added around the atomic style only through explicit configuration and adapter-supported insertion points.
 
@@ -68,7 +69,7 @@ The composition manager aggregates status while preserving provider/resource ide
 
 The UI presents provider identity, required attribution, provenance, intended-use warnings and contextual/not-for-navigation limitations. Export and offline packaging remain subject to the exact provider and dataset licences.
 
-Provider health is informational and must not change GNSS/positioning validity, route calculations, alarm state or authoritative chart-provider status. Contextual base cartography must never be used for route calculation, hazard detection, safety contours, under-keel clearance, position fixing or alarm evaluation.
+Provider health is informational and must not change GNSS/positioning validity, route calculations, alarm state or authoritative chart-provider status. Contextual base cartography must never be used for route calculation, hazard detection, safety contours, under-keel clearance, position fixing or alarm evaluation. Canonical semantic categories are for contextual portrayal, labels and filtering only; categories such as bathymetry-context, seamark-context and aid-to-navigation-context are explicitly non-authoritative.
 
 ## Error and security model
 
@@ -93,7 +94,7 @@ The detailed reference contract and test scenarios are documented in [Base Carto
 - Contract tests are deterministic and do not require live services.
 
 ### Trade-offs
-- The composition manager and adapter must handle multiple resource types and provider capabilities, while maintaining Azimute One-owned styling for all independent resources. Providers must maintain accurate semantic schema descriptors, and Azimute One must handle incomplete or unfamiliar metadata safely.
+- The composition manager and adapter must handle multiple resource types and provider capabilities, while maintaining Azimute One-owned styling for all independent resources. Providers must maintain accurate semantic schema descriptors, and Azimute One must handle incomplete or unfamiliar metadata safely. Azimute One also owns the canonical taxonomy and provider-specific mapping definitions; taxonomy evolution requires versioning and regression review.
 - Atomic style documents limit how deeply Azimute One can rearrange their internal layers.
 - Provider switching needs staged preparation, transactional activation and rollback semantics.
 - The UI must communicate missing contextual coverage without confusing it with chart coverage.
@@ -106,13 +107,16 @@ The detailed reference contract and test scenarios are documented in [Base Carto
 3. **Let providers instantiate or control the map viewport.** Rejected: duplicates viewport state and risks overlays being coupled to one provider.
 4. **Let each provider own the complete composition.** Rejected: prevents Azimute One from combining independent resources across providers and gives providers control over application-level presentation.
 5. **Allow providers to recommend styling for independent resources.** Rejected: creates provider-specific presentation behaviour and weakens consistent, deterministic composition. Azimute One must own all styling for independent vector/raster resources.
+6. **Use provider-specific raw semantics directly throughout the application.** Rejected: couples presentation and downstream consumers to provider schemas, prevents consistent multi-provider composition and makes provider replacement expensive. Provider-specific mapping definitions translate raw metadata into a versioned Azimute One taxonomy.
+7. **Merge arbitrary complete style documents automatically.**
 6. **Merge arbitrary complete style documents automatically.** Rejected: style documents can contain conflicting source/layer IDs, ordering and assumptions; implicit merging is not deterministic or safe.
-7. **Treat base map and chart providers as one interface.** Rejected: their intended use, portrayal, licensing and safety responsibilities differ.
+8. **Treat base map and chart providers as one interface.** Rejected: their intended use, portrayal, licensing and safety responsibilities differ.
 
 ## Follow-up
 
 - Implement typed provider interfaces, registry, composition manager and MapLibre adapter only after Phase 0 authorizes the workspace.
-- Implement deterministic fake-provider/adapter contract tests before connecting any live provider.
+- Implement deterministic fake-provider/adapter and semantic-mapping contract tests before connecting any live provider.
+- Define the first production taxonomy version and reviewed provider mappings as separate implementation work; do not treat the illustrative initial category list as a complete hydrographic feature catalogue.
 - Keep OpenWaters disabled until the ADR-0001 permission gate is cleared.
 - Continue with offline rights/packaging in US #84 and independent chart-provider boundary in US #85.
 
