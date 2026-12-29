@@ -115,7 +115,7 @@ Provider boundaries should be independent:
 - **Operational overlay services** publish Azimute One-owned navigation state.
 - A **Module Overlay Provider** contributes module-owned visual content through Azimute One's map composition API.
 
-These are logical contracts, not a commitment to separate processes. Each provider should declare its source/provenance, licence and attribution requirements, coverage, dataset/version or update information, offline capability, availability and limitations. The map composition layer must not silently promote contextual data into authoritative chart data.
+These are logical contracts, not a commitment to separate processes. Each provider should declare its source/provenance, licence and attribution requirements, coverage, dataset/version or update information, offline capability, availability and limitations. The map composition layer must not silently promote contextual data into authoritative chart data. The typed base-provider contract, capability model, lifecycle, replacement behaviour and MapLibre adapter boundary are specified in [Base Cartography Provider Contract](base-cartography-provider-contract.md) and [ADR-0002](adr/0002-base-cartography-provider-contract.md).
 
 #### Cartography composition view
 
