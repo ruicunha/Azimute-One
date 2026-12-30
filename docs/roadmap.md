@@ -20,7 +20,7 @@ This roadmap is deliberately milestone-based rather than date-based. The chart e
 ### Work
 - Build a chart compatibility matrix covering priority OpenCPN chart formats and chart sources.
 - Test representative real datasets, including raster charts and S-57 ENC with the required S-52 portrayal path.
-- Investigate OpenCPN chart-engine reuse, plugin dependencies, licences, and feasibility on Raspberry Pi 5 / ARM64 and x86-64/AMD64.
+- Investigate OpenCPN chart-engine reuse, plugin dependencies, licences, and feasibility on Raspberry Pi 5 / ARM64 and x86-64/AMD64. The project is willing to adopt GPLv2+ if the technical and maintenance benefits of reuse justify it; compare that outcome against independent permissively licensed alternatives before deciding.
 - Record architecture support for each reused library, plugin-derived integration, native dependency, and vendor SDK; identify any ARM-only or x86-only blockers.
 - Decide on a common packaging strategy, including whether native components need separate ARM64 and AMD64 artifacts.
 - Evaluate legacy, proprietary, encrypted, and vendor-dependent chart sources individually, including CM93, S-63, O-Charts, NV, and other sources identified during research.
@@ -47,7 +47,7 @@ This roadmap is deliberately milestone-based rather than date-based. The chart e
 - Keep authoritative chart providers independent of the base-map source and preserve OpenCPN chart compatibility as a separate feasibility requirement.
 - Ensure offline operation and fallback base maps do not depend on OpenWaters hosted availability; each deployment must be able to override the default provider and individual base-map layers where supported.
 
-**Decision records:** [ADR-0001 — Layered cartography and OpenWaters boundary](architecture/adr/0001-layered-cartography-and-openwaters-boundary.md) and [ADR-0002 — Base cartography provider contract and MapLibre boundary](architecture/adr/0002-base-cartography-provider-contract.md). The [Base Cartography Provider Contract](architecture/base-cartography-provider-contract.md) documents the typed reference interface and deterministic contract-test scenarios.
+**Decision records:** [ADR-0001 — Layered cartography and OpenWaters boundary](architecture/adr/0001-layered-cartography-and-openwaters-boundary.md) and [ADR-0002 — Base cartography provider contract and MapLibre boundary](architecture/adr/0002-base-cartography-provider-contract.md). The [Base Cartography Provider Contract](architecture/base-cartography-provider-contract.md) documents the typed reference interface and deterministic contract-test scenarios. The independent chart boundary and preliminary format inventory are documented in [ADR-0003](architecture/adr/0003-independent-chart-provider-and-portrayal.md), the [Navigational Chart Provider and Portrayal Boundary](architecture/navigational-chart-provider-contract.md), and the [Chart Compatibility Matrix](architecture/chart-compatibility-matrix.md). The existing [chart-engine prototype](../prototypes/chart-engine/README.md) remains an isolated Phase 0 experiment, not a production implementation.
 
 ## Phase 1 — Touchscreen UI foundation
 
