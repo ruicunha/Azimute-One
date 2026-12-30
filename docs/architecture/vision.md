@@ -180,6 +180,8 @@ The feasibility assessment should classify each candidate format as: (1) support
 
 Chart import should ideally reference user-selected chart directories rather than copy large collections. The application should index chart coverage and metadata, report unsupported datasets clearly, and preserve the original files. The project must not claim support for a chart format until its rendering, portrayal, coordinate handling, and licensing have been validated.
 
+The navigational-chart boundary is distinct from the base-map provider contract. Azimute One owns the chart catalogue, source references, selection and composition policy; format adapters inspect and manage datasets; a format-appropriate portrayal engine owns chart decoding and portrayal. S-57 rendering must not be treated as complete without S-52 portrayal. The exact bridge between the chart renderer and MapLibre (or a dedicated chart canvas/process) remains open until Phase 0 validates projection alignment and performance. See [Navigational Chart Provider and Portrayal Boundary](navigational-chart-provider-contract.md), [Chart Compatibility Matrix](chart-compatibility-matrix.md) and [ADR-0003](adr/0003-independent-chart-provider-and-portrayal.md).
+
 ### Navigation core
 
 A small, well-tested calculation module/service for functions that benefit from a clean boundary and deterministic tests, such as route geometry, cross-track error, distance/bearing, ETA, and relevant navigation-state calculations.
