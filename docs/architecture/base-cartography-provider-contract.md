@@ -202,6 +202,17 @@ Resource rules:
 - Missing schema metadata remains explicitly unknown; consumers must not infer field names, geometry or units from provider identity.
 - Resource URIs and embedded style references are provider data, not trusted application configuration. The adapter must apply the deployment's network and redirect security policy.
 
+### 3.2.1 Incomplete semantic metadata
+
+Semantic metadata is optional for resource availability and rendering. A resource must not be rejected solely because its provider exposes incomplete or no semantic schema metadata.
+
+- **Complete metadata:** use the declared source-layer, geometry, attribute, value-domain and unit descriptors as available inputs to reviewed provider-specific mappings.
+- **Partial metadata:** use only the declared information that is sufficient to support a mapping. Missing fields remain unknown; do not infer them from provider identity or undocumented conventions.
+- **Missing metadata:** keep the resource available for rendering, but normalize its semantic classification to `unknown` unless an independently reviewed, explicit mapping supplies sufficient evidence.
+- Preserve the original provider metadata and distinguish metadata absence from an empty schema or a confirmed absence of features.
+- Canonical-taxonomy-based filtering or styling may use only explicitly mapped semantics. Unknown content may still receive explicit presentation configuration owned by Azimute One, but presentation configuration is not semantic classification and must not silently promote unknown data into a canonical category.
+- This rule applies equally to vector resources that expose only TileJSON/source-layer names and to raster resources with incomplete band descriptors.
+
 ### 3.3 Canonical semantic taxonomy and mapping
 
 Azimute One owns a versioned, provider-independent taxonomy for the semantic interpretation of independently composable contextual resources. The taxonomy is not a hydrographic chart standard and does not confer navigational authority.
