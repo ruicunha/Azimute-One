@@ -1,6 +1,6 @@
 # ADR-0001: Layered cartography and OpenWaters boundary
 
-- **Status:** Proposed; intended default provider agreed, pending project review and OpenWaters clarification
+- **Status:** Proposed; intended default provider and non-commercial contextual use agreed by project decision (2026-12-30)
 - **Date:** 2026-12-29
 - **Related:** EPIC #80, US #81
 - **Decision owners:** Azimute One project
@@ -22,7 +22,7 @@ Azimute One should use a layered, provider-independent cartography architecture:
 
 Azimute One owns the production map viewport and layer composition. Providers and specialist modules supply data through contracts; they do not instantiate competing production maps.
 
-OpenWaters Seamap is the **intended default contextual cartography provider and baseline map presentation** for Azimute One. The default deployment configuration should select the Seamap style. Seascape remains independently usable as the bathymetry product/layer when a deployment needs a custom composition. Each deployment may override the base provider, replace supported component layers, or use a custom style; authoritative navigational chart providers are selected independently per deployment. Do not integrate or enable the OpenWaters service in the product until Open Waters provides written clarification that this specific display-only, non-authoritative use inside a marine navigation product is permitted. This clarification is an activation/release gate, not a reason to make OpenWaters optional in the intended default architecture. If permission is refused or cannot be obtained, the affected deployment must use a permitted alternative. In all cases, OpenWaters is explicitly excluded from the authoritative chart layer and from all navigation or safety-related calculations. It must not be used for route calculation, hazard detection, safety contours, under-keel clearance, position fixing or alarm evaluation. Any display must clearly identify the data as contextual and not for navigation.
+OpenWaters Seamap is the **intended default contextual cartography provider and baseline map presentation** for Azimute One. The default deployment configuration should select the Seamap style. Seascape remains independently usable as the bathymetry product/layer when a deployment needs a custom composition. Each deployment may override the base provider, replace supported component layers, or use a custom style; authoritative navigational chart providers are selected independently per deployment. During the open-source, non-commercial development phase, Azimute One will use OpenWaters for this display-only, non-authoritative contextual role, accepting the provider's published terms and not-for-navigation disclaimer. A separate written clarification is not a prerequisite for this phase. This decision does not grant commercial-use rights or offline/redistribution rights beyond the published terms and applicable dataset licences; those must be reassessed before the project earns revenue or packages/redistributes data. In all cases, OpenWaters is explicitly excluded from the authoritative chart layer and from all navigation or safety-related calculations. It must not be used for route calculation, hazard detection, safety contours, under-keel clearance, position fixing or alarm evaluation. Any display must clearly identify the data as contextual and not for navigation.
 
 The navigation core, authoritative chart provider and operational overlays must continue to function if OpenWaters is unavailable or removed. The provider boundary must permit replacement by another appropriately licensed base-map source.
 
@@ -56,7 +56,7 @@ These findings are an architecture gate, not legal advice or a substitute for wr
 - Layer composition and data provenance need explicit contracts and UI treatment.
 - Users may see differences between contextual base data and authoritative chart data; the UI must not imply that discrepancies are resolved automatically.
 - Offline packaging may require a separate provider or locally generated dataset.
-- OpenWaters commercial-use, source-licence and redistribution conditions may make it unsuitable for a future revenue-generating product without a plan or permission.
+- OpenWaters commercial-use, source-licence and redistribution conditions may make it unsuitable for a future revenue-generating product without a plan or permission; the project must reassess before crossing that boundary.
 
 ## Provider contract requirements
 
@@ -81,7 +81,7 @@ The base-map provider contract must not expose contextual features as authoritat
 ## Follow-up
 
 - Implement the base-cartography provider contract in US #82, with OpenWaters Seamap as the default selection and per-deployment overrides.
-- Evaluate OpenWaters only within the restrictions above in US #83; confirm any unresolved licence/terms questions before integration.
+- Implement and validate OpenWaters within the contextual-only boundary in US #83; confirm any unresolved licence/terms questions before commercial use or offline packaging/redistribution.
 - Define offline packaging and source rights in US #84.
 - Define the independent navigational-chart provider boundary in US #85.
 - Keep chart-engine and format feasibility work under the existing Phase 0 gate.
