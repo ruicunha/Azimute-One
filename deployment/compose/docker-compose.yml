@@ -1,0 +1,18 @@
+services:
+  chart-engine:
+    image: ghcr.io/ruicunha/azimute-one-chart-engine:${AZIMUTE_IMAGE_TAG:-latest}
+    container_name: azimute-one-chart-engine
+    restart: unless-stopped
+    networks:
+      - azimute-proxy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+
+networks:
+  azimute-proxy:
+    external: true
+    name: ${AZIMUTE_PROXY_NETWORK:-azimute-proxy}
