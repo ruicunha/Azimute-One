@@ -7,7 +7,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --experimental-strip-types --test src/*.test.mjs"
+    "test": "node --experimental-strip-types --test src/*.test.mjs",
+    "gateway": "node scripts/openwaters-gateway.mjs"
   },
   "dependencies": {
     "@s57-parser/maplibre": "^0.1.2",
