@@ -77,22 +77,22 @@ The following distinctions must remain explicit; service terms, code licences an
 
 The source list is versioned/updated independently from the hosted service. Preserve the dataset/version and source-attribution manifest associated with any approved artifact.
 
-## 5. Activation gate and required written clarification
+## 5. Project decision and remaining conditions
 
-Before enabling OpenWaters in Azimute One, obtain a written response from Open Waters that explicitly addresses:
+**Decision (2026-12-30): APPROVED FOR CONTEXTUAL USE DURING THE OPEN-SOURCE, NON-COMMERCIAL PHASE.** Azimute One accepts the published not-for-navigation disclaimer for this strictly contextual use. A separate written permission is not a prerequisite for this phase.
 
-1. Whether the hosted Seamap and/or Seascape services may be displayed as a **non-authoritative, display-only contextual background** inside a marine-navigation/ chart-plotter product.
-2. Whether that permission remains valid when the application is used underway, provided the service is not used for navigation calculations, safety decisions, alarms or authoritative chart portrayal.
-3. Whether the intended non-commercial development and personal-use deployment are covered, and what changes when the product earns revenue or is distributed commercially.
-4. Permitted caching behaviour, including browser/device cache duration and any server-side cache or proxy.
-5. Whether offline packaging, tile extraction, local hosting or redistribution is allowed, and under which exact artefact and dataset licences.
-6. Required attribution and any required visible “not for navigation” notice in the product UI.
+The decision is deliberately limited:
 
-A generic statement that the service is free, open data, or MapLibre-compatible is not sufficient to clear this gate. The Open Waters contact page specifically says that no answer over email changes its 'not for navigation' statement, while the Terms say a signed written agreement or order governs where it differs from the Terms. Therefore, a routine support email is not enough: any exception must be formalized in an agreement signed by both parties, or Open Waters must otherwise publish an authoritative terms change that clearly covers this use. Permission for display does not automatically grant offline redistribution rights or override individual source licences.
+1. Seamap/Seascape may provide contextual visual information in the chart viewport; they are not authoritative navigational charts.
+2. They must not be used by route calculation, hazard detection, safety contours, under-keel clearance, position fixing, alarm evaluation or any other navigation/safety decision.
+3. Published Terms of Use continue to apply, including service limits, User-Agent identification, attribution and restrictions on service use.
+4. The commercial-use position must be reassessed before the project earns revenue or is used for paid/client work.
+5. Offline packaging, tile extraction, mirroring, local hosting and redistribution are not approved by this decision. They require a separate review of the exact artefact/version and every underlying dataset licence, including any source-specific restrictions.
+6. The provider must remain replaceable through the Azimute One provider contract; no OpenWaters-specific dependency may leak into navigation services or unrelated application components.
 
-**Current decision status: APPROVED FOR CONTEXTUAL USE DURING THE OPEN-SOURCE, NON-COMMERCIAL PHASE.** No separate written exception has been obtained or is being treated as necessary for this project phase. The published not-for-navigation restriction remains accepted and binding for the intended contextual role. Reassess before any commercial activity, and separately approve exact artefacts and source licences before offline packaging or redistribution.
+Open Waters' contact page says an email response does not change its not-for-navigation statement. We are not seeking to override that statement: we accept it and constrain the use accordingly. If a future commercial model or different use requires an exception, it must be addressed through the applicable formal agreement or authoritative terms change before that use begins.
 
-## 6. Proposed evaluation plan after the gate is cleared
+## 6. Proposed technical evaluation plan
 
 Implementation and technical validation may proceed within the accepted contextual-only boundary and published terms:
 
@@ -114,7 +114,7 @@ Implementation and technical validation may proceed within the accepted contextu
 | Attribution visible in application | **Not done — requirements identified; no application UI exists.** |
 | Graceful tile errors, missing coverage and unavailable service | **Specified as evaluation requirements; not implemented or tested.** |
 | ARM64 and x86-64 performance measured | **Not done — no live service requests or runtime tests performed.** |
-| Permission gate documented and enforced | **Addressed for the current open-source, non-commercial contextual use by project decision; published not-for-navigation restrictions and all other terms remain applicable.** |
+| Contextual-use boundary and published restrictions documented | **Addressed by project decision; published not-for-navigation restrictions and all other terms remain applicable.** |
 
 ## 8. Decision
 
