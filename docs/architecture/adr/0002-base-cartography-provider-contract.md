@@ -36,7 +36,7 @@ A composition may combine resources from multiple providers. Implicit merging of
 
 ### Provider selection and activation
 
-Provider selection and composition are deployment configuration. OpenWaters Seamap remains the intended default contextual presentation, subject to ADR-0001's written-permission gate. Until that gate is cleared, OpenWaters remains disabled in product configuration.
+Provider selection and composition are deployment configuration. OpenWaters Seamap remains the intended default contextual presentation. For the project's current open-source, non-commercial phase it may be enabled under the published terms as recorded in ADR-0001. This online-use decision does not grant offline packaging, mirroring or redistribution rights; route-aware offline preparation and its licensing gates are defined by ADR-0004.
 
 A different provider or custom composition must be selectable without changes to positioning, navigation or overlay modules. Authoritative chart providers remain outside this contract.
 
@@ -118,7 +118,7 @@ The detailed reference contract and test scenarios are documented in [Base Carto
 - Implement typed provider interfaces, registry, composition manager and MapLibre adapter only after Phase 0 authorizes the workspace.
 - Implement deterministic fake-provider/adapter and semantic-mapping contract tests before connecting any live provider.
 - Define the first production taxonomy version and reviewed provider mappings as separate implementation work; do not treat the illustrative initial category list as a complete hydrographic feature catalogue.
-- Keep OpenWaters disabled until the ADR-0001 permission gate is cleared.
+- Keep OpenWaters within the current open-source, non-commercial contextual-use boundary in ADR-0001; reassess commercial use separately and apply ADR-0004's independent licence gate before any offline packaging or redistribution.
 - Continue with offline rights/packaging in US #84 and independent chart-provider boundary in US #85.
 
 ## References

@@ -82,7 +82,7 @@ The base-map provider contract must not expose contextual features as authoritat
 
 - Implement the base-cartography provider contract in US #82, with OpenWaters Seamap as the default selection and per-deployment overrides.
 - Implement and validate OpenWaters within the contextual-only boundary in US #83; confirm any unresolved licence/terms questions before commercial use or offline packaging/redistribution.
-- Define offline packaging and source rights in US #84.
+- Define offline packaging and source rights in US #84, following ADR-0004's online-first, route-aware offline package decision.
 - Define the independent navigational-chart provider boundary in US #85.
 - Keep chart-engine and format feasibility work under the existing Phase 0 gate.
 
