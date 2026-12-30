@@ -1,6 +1,6 @@
 # OpenWaters Seamap / Seascape provider evaluation
 
-**Status:** Phase 0 technical and licensing assessment  
+**Status:** Phase 0 technical and licensing assessment; OpenWaters selected for contextual use during the open-source, non-commercial development phase  
 **Date:** 2026-12-30  
 **Related:** US #81, US #82, US #83; ADR-0001 and ADR-0002
 
@@ -8,7 +8,7 @@
 
 OpenWaters is a technically plausible **contextual base-cartography candidate** for the MapLibre viewport. Its published Seamap style is directly consumable as a MapLibre style document, and its documentation also describes independently addressable seamark and Seascape resources for custom composition.
 
-This is not approval to integrate or enable the hosted service. OpenWaters' current Terms of Use and both chart-product pages explicitly state that its services/data are not for navigation. The existing activation gate therefore remains in force: obtain a formal written agreement/permission that expressly covers display-only, non-authoritative presentation inside a marine-navigation product before making service requests from Azimute One, integrating the provider, or enabling it in a product build. An informal email response must not be assumed to override the published restriction.
+**Project decision (2026-12-30):** Azimute One will use OpenWaters Seamap/Seascape as contextual cartography while the project remains open source and non-commercial. The project accepts the provider's published terms and its explicit not-for-navigation disclaimer for this contextual role. The previous prerequisite to obtain a separate written permission before any hosted-service use is removed for this phase. This decision does not reclassify OpenWaters data as authoritative chart data and does not relax any safety boundary, attribution, User-Agent, rate-limit, service-use or dataset-licence requirement. Commercial use, offline packaging and redistribution remain subject to separate review and any required plan/permissions.
 
 No live tile/style endpoint was queried for this assessment. The technical assessment below is based on the provider's published documentation. No application code, MapLibre integration, performance test, or runtime validation is included.
 
@@ -90,11 +90,11 @@ Before enabling OpenWaters in Azimute One, obtain a written response from Open W
 
 A generic statement that the service is free, open data, or MapLibre-compatible is not sufficient to clear this gate. The Open Waters contact page specifically says that no answer over email changes its 'not for navigation' statement, while the Terms say a signed written agreement or order governs where it differs from the Terms. Therefore, a routine support email is not enough: any exception must be formalized in an agreement signed by both parties, or Open Waters must otherwise publish an authoritative terms change that clearly covers this use. Permission for display does not automatically grant offline redistribution rights or override individual source licences.
 
-**Current gate status: NOT CLEARED.** No direct contact or written clarification has been obtained as part of this assessment. The contact page's disclaimer makes an informal email assurance insufficient; the next step is to seek a formal agreement or wait for an authoritative terms change.
+**Current decision status: APPROVED FOR CONTEXTUAL USE DURING THE OPEN-SOURCE, NON-COMMERCIAL PHASE.** No separate written exception has been obtained or is being treated as necessary for this project phase. The published not-for-navigation restriction remains accepted and binding for the intended contextual role. Reassess before any commercial activity, and separately approve exact artefacts and source licences before offline packaging or redistribution.
 
 ## 6. Proposed evaluation plan after the gate is cleared
 
-Only after written clarification:
+Implementation and technical validation may proceed within the accepted contextual-only boundary and published terms:
 
 1. Pin exact Seamap/Seascape style and TileJSON versions; capture their source, attribution, zoom, bounds and licence metadata.
 2. Implement the provider behind the US #82 contract, with no OpenWaters-specific assumptions in the MapLibre adapter or navigation services.
@@ -109,15 +109,15 @@ Only after written clarification:
 
 | Acceptance criterion | Assessment |
 |---|---|
-| Working provider implementation renders approved OpenWaters content | **Not done — blocked by written-permission gate and Phase 0 implementation constraint.** |
+| Working provider implementation renders approved OpenWaters content | **Not done — runtime implementation remains subject to the Phase 0 implementation gate; no separate written-permission blocker for the current non-commercial contextual use.** |
 | Chosen style/layers documented as contextual | **Partially addressed — candidate resources and limitations documented; final choice remains conditional.** |
 | Attribution visible in application | **Not done — requirements identified; no application UI exists.** |
 | Graceful tile errors, missing coverage and unavailable service | **Specified as evaluation requirements; not implemented or tested.** |
 | ARM64 and x86-64 performance measured | **Not done — no live service requests or runtime tests performed.** |
-| Permission gate documented and enforced | **Gate reaffirmed; written clarification remains outstanding. No prohibited integration performed.** |
+| Permission gate documented and enforced | **Addressed for the current open-source, non-commercial contextual use by project decision; published not-for-navigation restrictions and all other terms remain applicable.** |
 
 ## 8. Decision
 
-Keep OpenWaters Seamap/Seascape as the preferred contextual base-map candidate, but leave the provider disabled and unintegrated. The published MapLibre interface makes it technically plausible; the explicit “not for navigation” terms make written clarification a mandatory prerequisite for its use in this product context.
+Use OpenWaters Seamap as the default contextual base-map presentation and Seascape as its bathymetry component (also independently usable in a custom composition) during the open-source, non-commercial development phase. Proceed with provider integration and validation when permitted by the Phase 0 implementation plan. Preserve the provider-independent contract and deployment override so OpenWaters can be replaced later. The explicit “not for navigation” terms are accepted for this contextual role: OpenWaters must never feed authoritative chart portrayal, route calculations, hazard/safety logic, alarms, position fixing or other navigation decisions.
 
 If permission is refused or cannot be obtained, US #83 must record that outcome and select a permitted alternative provider rather than bypassing the restriction.
