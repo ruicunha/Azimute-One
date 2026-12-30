@@ -8,7 +8,7 @@
 
 OpenWaters is a technically plausible **contextual base-cartography candidate** for the MapLibre viewport. Its published Seamap style is directly consumable as a MapLibre style document, and its documentation also describes independently addressable seamark and Seascape resources for custom composition.
 
-This is not approval to integrate or enable the hosted service. OpenWaters' current Terms of Use and both chart-product pages explicitly state that its services/data are not for navigation. The existing activation gate therefore remains in force: obtain written clarification that display-only, non-authoritative presentation inside a marine-navigation product is permitted before making service requests from Azimute One, integrating the provider, or enabling it in a product build.
+This is not approval to integrate or enable the hosted service. OpenWaters' current Terms of Use and both chart-product pages explicitly state that its services/data are not for navigation. The existing activation gate therefore remains in force: obtain a formal written agreement/permission that expressly covers display-only, non-authoritative presentation inside a marine-navigation product before making service requests from Azimute One, integrating the provider, or enabling it in a product build. An informal email response must not be assumed to override the published restriction.
 
 No live tile/style endpoint was queried for this assessment. The technical assessment below is based on the provider's published documentation. No application code, MapLibre integration, performance test, or runtime validation is included.
 
@@ -88,9 +88,9 @@ Before enabling OpenWaters in Azimute One, obtain a written response from Open W
 5. Whether offline packaging, tile extraction, local hosting or redistribution is allowed, and under which exact artefact and dataset licences.
 6. Required attribution and any required visible “not for navigation” notice in the product UI.
 
-A generic statement that the service is free, open data, or MapLibre-compatible is not sufficient to clear this gate. Permission for display does not automatically grant offline redistribution rights or override individual source licences.
+A generic statement that the service is free, open data, or MapLibre-compatible is not sufficient to clear this gate. The Open Waters contact page specifically says that no answer over email changes its 'not for navigation' statement, while the Terms say a signed written agreement or order governs where it differs from the Terms. Therefore, a routine support email is not enough: any exception must be formalized in an agreement signed by both parties, or Open Waters must otherwise publish an authoritative terms change that clearly covers this use. Permission for display does not automatically grant offline redistribution rights or override individual source licences.
 
-**Current gate status: NOT CLEARED.** No direct contact or written clarification has been obtained as part of this assessment.
+**Current gate status: NOT CLEARED.** No direct contact or written clarification has been obtained as part of this assessment. The contact page's disclaimer makes an informal email assurance insufficient; the next step is to seek a formal agreement or wait for an authoritative terms change.
 
 ## 6. Proposed evaluation plan after the gate is cleared
 
