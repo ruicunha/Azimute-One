@@ -572,6 +572,9 @@ Tests use fake providers and a fake MapLibre adapter; no network calls or live t
 | Mixed independent resources | Explicit Azimute One-authored styling and ordering are passed to the adapter; provider styling hints are neither accepted nor required |
 | Provider returns styling hints for an independent resource | Hints are not part of the contract and are ignored/rejected at validation boundary |
 | Vector semantic metadata | Source-layer names, geometry types and attributes are exposed without MapLibre style definitions |
+| Partial semantic metadata | Only evidence-backed fields are mapped; missing fields remain unknown and the resource remains renderable |
+| No semantic metadata | Resource remains renderable; semantic classification stays unknown and raw metadata is preserved |
+| Explicit presentation of unknown content | Azimute One-owned styling is allowed but does not change semantic classification |
 | Unknown semantic tag or missing attribute metadata | Consumer handles it as unknown; no provider-specific assumption or inferred style is applied |
 | Raster band metadata | Units/no-data information is exposed where known without prescribing a colour ramp or threshold |
 | Provider-specific semantic mapping | Raw schema is mapped to a canonical category with explicit confidence |
