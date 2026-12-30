@@ -1,0 +1,97 @@
+name: Homelab deployment
+
+on:
+  pull_request:
+    paths:
+      - 'prototypes/chart-engine/**'
+      - 'deployment/**'
+      - '.github/workflows/homelab-deploy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'prototypes/chart-engine/**'
+      - 'deployment/**'
+      - '.github/workflows/homelab-deploy.yml'
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: azimute-one-homelab
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: ghcr.io/ruicunha/azimute-one-chart-engine
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and publish multi-architecture image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: prototypes/chart-engine/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64]
+    environment: homelab
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.HOMELAB_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.HOMELAB_SSH_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          printf '%s\\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/azimute_homelab"
+          printf '%s\\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/azimute_homelab" "$HOME/.ssh/known_hosts"
+      - name: Transfer deployment files
+        env:
+          SSH_HOST: ${{ secrets.HOMELAB_SSH_HOST }}
+          SSH_USER: ${{ secrets.HOMELAB_SSH_USER }}
+          SSH_PORT: ${{ secrets.HOMELAB_SSH_PORT }}
+          DEPLOY_PATH: ${{ vars.HOMELAB_DEPLOY_PATH }}
+        run: |
+          set -eu
+          test -n "$SSH_HOST"
+          test -n "$SSH_USER"
+          PORT="${SSH_PORT:-22}"
+          TARGET_PATH="${DEPLOY_PATH:-/opt/azimute-one}"
+          ssh -i "$HOME/.ssh/azimute_homelab" -p "$PORT" "$SSH_USER@$SSH_HOST" "mkdir -p '$TARGET_PATH/compose' '$TARGET_PATH/scripts'"
+          scp -i "$HOME/.ssh/azimute_homelab" -P "$PORT" deployment/compose/docker-compose.yml "$SSH_USER@$SSH_HOST:$TARGET_PATH/compose/docker-compose.yml"
+          scp -i "$HOME/.ssh/azimute_homelab" -P "$PORT" deployment/scripts/deploy.sh deployment/scripts/rollback.sh "$SSH_USER@$SSH_HOST:$TARGET_PATH/scripts/"
+      - name: Deploy and verify
+        env:
+          SSH_HOST: ${{ secrets.HOMELAB_SSH_HOST }}
+          SSH_USER: ${{ secrets.HOMELAB_SSH_USER }}
+          SSH_PORT: ${{ secrets.HOMELAB_SSH_PORT }}
+          DEPLOY_PATH: ${{ vars.HOMELAB_DEPLOY_PATH }}
+        run: |
+          set -eu
+          PORT="${SSH_PORT:-22}"
+          TARGET_PATH="${DEPLOY_PATH:-/opt/azimute-one}"
+          ssh -i "$HOME/.ssh/azimute_homelab" -p "$PORT" "$SSH_USER@$SSH_HOST" "chmod 750 '$TARGET_PATH/scripts/deploy.sh' && AZIMUTE_DEPLOY_PATH='$TARGET_PATH' '$TARGET_PATH/scripts/deploy.sh' '${{ github.sha }}'"
