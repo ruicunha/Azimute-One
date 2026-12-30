@@ -66,8 +66,8 @@ jobs:
           test -n "$SSH_KNOWN_HOSTS"
           mkdir -p "$HOME/.ssh"
           chmod 700 "$HOME/.ssh"
-          printf '%s\\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/azimute_homelab"
-          printf '%s\\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          printf '%s' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/azimute_homelab"
+          printf '%s' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/azimute_homelab" "$HOME/.ssh/known_hosts"
       - name: Transfer deployment files
         env:
