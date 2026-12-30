@@ -47,7 +47,7 @@ This roadmap is deliberately milestone-based rather than date-based. The chart e
 - Keep authoritative chart providers independent of the base-map source and preserve OpenCPN chart compatibility as a separate feasibility requirement.
 - Ensure offline operation and fallback base maps do not depend on OpenWaters hosted availability; each deployment must be able to override the default provider and individual base-map layers where supported.
 
-**Decision record:** [ADR-0001 — Layered cartography and OpenWaters boundary](architecture/adr/0001-layered-cartography-and-openwaters-boundary.md).
+**Decision records:** [ADR-0001 — Layered cartography and OpenWaters boundary](architecture/adr/0001-layered-cartography-and-openwaters-boundary.md) and [ADR-0002 — Base cartography provider contract and MapLibre boundary](architecture/adr/0002-base-cartography-provider-contract.md). The [Base Cartography Provider Contract](architecture/base-cartography-provider-contract.md) documents the typed reference interface and deterministic contract-test scenarios.
 
 ## Phase 1 — Touchscreen UI foundation
 
