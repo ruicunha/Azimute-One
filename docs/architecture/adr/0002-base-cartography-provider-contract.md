@@ -36,7 +36,7 @@ A composition may combine resources from multiple providers. Implicit merging of
 
 ### Provider selection and activation
 
-Provider selection and composition are deployment configuration. OpenWaters Seamap remains the intended default contextual presentation, subject to ADR-0001's written-permission gate. Until that gate is cleared, OpenWaters remains disabled in product configuration.
+Provider selection and composition are deployment configuration. OpenWaters Seamap remains the intended default contextual presentation. For the project's current open-source, non-commercial phase it may be enabled under the published terms as recorded in ADR-0001. This online-use decision does not grant offline packaging, mirroring or redistribution rights; route-aware offline preparation and its licensing gates are defined by ADR-0004.
 
 A different provider or custom composition must be selectable without changes to positioning, navigation or overlay modules. Authoritative chart providers remain outside this contract.
 
