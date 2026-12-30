@@ -191,7 +191,7 @@ Before reusing any OpenCPN code, libraries, plugins or derived implementation:
 - Review separately licensed plugins and commercial chart/data terms independently of OpenCPN's core licence.
 - Obtain legal review where the distribution model or copyleft obligations are uncertain.
 
-A process boundary may improve technical isolation, but it does not by itself settle copyright or derivative-work questions. No licensing conclusion is made by this document.
+**Project licensing posture (decision recorded 2026-12-30):** the project is willing to distribute Azimute One under GPLv2+ if reusing OpenCPN chart components provides a sufficiently strong technical and maintenance benefit to justify that choice. This is conditional acceptance, not a blanket decision to adopt GPLv2+ now. Phase 0 must compare the actual reuse benefit against integration cost, component/dependency licences, distribution obligations and long-term maintenance. If reuse does not justify the trade-off, retain the option of an independent implementation/library with a more permissive licence. A process boundary may improve technical isolation, but it does not by itself settle copyright or derivative-work questions.
 
 ## 8. Phase 0 validation plan
 
