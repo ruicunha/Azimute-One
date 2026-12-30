@@ -14,6 +14,8 @@ OpenCPN is the primary compatibility reference. Its documentation lists support 
 
 ## Decision
 
+**Licensing posture agreed 2026-12-30:** the project accepts GPLv2+ distribution if, and only if, reuse of OpenCPN chart components is shown to justify the technical and maintenance trade-off. This does not commit the project to GPLv2+ before the component-level review or prove that every OpenCPN dependency is GPL-compatible. If the reuse case is not compelling, a permissively licensed independent engine/library remains eligible.
+
 Adopt an Azimute One-owned **Navigational Chart Provider and Portrayal boundary**, separate from the Base Cartography Provider.
 
 1. The chart catalogue/source manager references user-selected chart directories and preserves original chart data; it must avoid unnecessary copying or conversion.
@@ -28,6 +30,8 @@ Adopt an Azimute One-owned **Navigational Chart Provider and Portrayal boundary*
 10. No production engine is selected and no application skeleton/runtime integration is authorized by this ADR. Phase 0 must first produce a working proof of concept on Raspberry Pi 5/ARM64 and x86-64, a compatibility matrix, benchmark evidence and licensing review.
 
 ## Consequences
+
+- GPLv2+ is an acceptable project-level outcome when justified by substantial reuse of mature OpenCPN chart capabilities; it is not an automatic choice or a reason to reuse unsuitable components.
 
 ### Positive
 - Base-map changes cannot destabilize chart dataset handling or portrayal.
