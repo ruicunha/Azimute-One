@@ -20,7 +20,7 @@ This roadmap is deliberately milestone-based rather than date-based. The chart e
 ### Work
 - Build a chart compatibility matrix covering priority OpenCPN chart formats and chart sources.
 - Test representative real datasets, including raster charts and S-57 ENC with the required S-52 portrayal path.
-- Investigate OpenCPN chart-engine reuse, plugin dependencies, licences, and feasibility on Raspberry Pi 5 / ARM64 and x86-64/AMD64.
+- Investigate OpenCPN chart-engine reuse, plugin dependencies, licences, and feasibility on Raspberry Pi 5 / ARM64 and x86-64/AMD64. The project is willing to adopt GPLv2+ if the technical and maintenance benefits of reuse justify it; compare that outcome against independent permissively licensed alternatives before deciding.
 - Record architecture support for each reused library, plugin-derived integration, native dependency, and vendor SDK; identify any ARM-only or x86-only blockers.
 - Decide on a common packaging strategy, including whether native components need separate ARM64 and AMD64 artifacts.
 - Evaluate legacy, proprietary, encrypted, and vendor-dependent chart sources individually, including CM93, S-63, O-Charts, NV, and other sources identified during research.
