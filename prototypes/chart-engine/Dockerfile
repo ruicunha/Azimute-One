@@ -1,8 +1,8 @@
 FROM node:22-alpine AS build
 WORKDIR /app
-COPY package*.json ./
+COPY prototypes/chart-engine/package*.json ./
 RUN npm install
-COPY . .
+COPY prototypes/chart-engine/ ./
 RUN npm run build
 
 FROM nginx:1.27-alpine AS runtime
