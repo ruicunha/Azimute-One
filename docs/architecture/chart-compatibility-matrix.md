@@ -36,4 +36,4 @@ This matrix separates upstream/project claims from Azimute One validation. OpenC
 - OpenCPN chart settings and S-57/S-63 overview: https://opencpn.org/wiki/dokuwiki/doku.php?id=opencpn:manual_basic:set_options:charts
 - OpenCPN MBTiles distinction: https://opencpn.org/wiki/dokuwiki/doku.php?id=opencpn:manual_advanced:charts:mbtiles
 - OpenCPN licensed chart sources: https://opencpn.org/wiki/dokuwiki/doku.php?id=opencpn:manual_advanced:charts:sources
-- Current Azimute One prototype baseline: ../prototypes/chart-engine/README.md
+- Current Azimute One prototype baseline: ../../prototypes/chart-engine/README.md
